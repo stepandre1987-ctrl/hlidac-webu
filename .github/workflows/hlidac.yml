@@ -1,0 +1,31 @@
+name: Hlídač webu
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write   # ukládání historie
+  issues: write     # upozornění
+  actions: write    # udržení plánu v chodu
+concurrency:
+  group: hlidac
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HLIDAC_DATA: data
+      GITHUB_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash data.sh nacti data-dostupnost
+      - run: node hlidac.mjs
+      - if: always()
+        run: bash data.sh uloz data-dostupnost
+      # GitHub vypíná plánované úlohy po 60 dnech bez změn v repozitáři.
+      - if: always()
+        continue-on-error: true
+        run: for w in hlidac.yml vzhled.yml; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable"; done

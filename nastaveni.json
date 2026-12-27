@@ -1,0 +1,34 @@
+{
+  "nazev": "Via Persona",
+  "stranky": [
+    { "nazev": "Úvod",     "url": "https://viapersona.cz/",               "text": "Firemní přeprava s řidičem" },
+    { "nazev": "Úvod bez cache", "url": "https://viapersona.cz/",         "text": "Firemní přeprava s řidičem", "obejitCache": true },
+    { "nazev": "Služby",   "url": "https://viapersona.cz/what-we-offer/", "text": "Letištní transfer Praha" },
+    { "nazev": "Flotila",  "url": "https://viapersona.cz/flotila/",       "text": "Mercedes-Benz V-Class" },
+    { "nazev": "Kontakt",  "url": "https://viapersona.cz/contact/",       "text": "775 327 166" },
+    { "nazev": "O nás",    "url": "https://viapersona.cz/about-us/",      "text": "Vize a cíle" },
+    { "nazev": "Angličtina", "url": "https://viapersona.cz/en/",          "text": "Corporate chauffeur service" }
+  ],
+  "stylyZeStranky": "https://viapersona.cz/",
+  "zakazaneTexty": ["Fatal error", "Error establishing a database connection", "Chyba při navazování spojení s databází", "Na webu došlo k závažné chybě", "There has been a critical error"],
+  "maxSekund": 5,
+  "casovyLimitSekund": 20,
+  "pokusu": 3,
+  "pauzaMeziPokusySekund": 20,
+  "certifikatDniPredem": 14,
+  "kontrolniAdresy": ["https://www.cloudflare.com/cdn-cgi/trace", "https://www.google.com/generate_204"],
+  "vzhled": {
+    "stranky": [
+      { "id": "uvod",    "nazev": "Úvod",    "url": "https://viapersona.cz/" },
+      { "id": "sluzby",  "nazev": "Služby",  "url": "https://viapersona.cz/what-we-offer/" },
+      { "id": "kontakt", "nazev": "Kontakt", "url": "https://viapersona.cz/contact/" }
+    ],
+    "zarizeni": [
+      { "id": "pocitac", "sirka": 1366, "vyska": 900 },
+      { "id": "mobil",   "sirka": 390,  "vyska": 844 }
+    ],
+    "skryt": ["video", ".swiper", ".elementor-counter-number-wrapper"],
+    "blokovat": ["google-analytics.com", "googletagmanager.com", "facebook.net", ".mp4"],
+    "maxRozdilProcent": 5
+  }
+}

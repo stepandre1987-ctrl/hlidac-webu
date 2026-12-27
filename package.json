@@ -1,0 +1,15 @@
+{
+  "name": "hlidac-webu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "kontrola": "node hlidac.mjs",
+    "vzhled": "node vzhled.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}
