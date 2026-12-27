@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hlídač Via Persona</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14233b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hlídač">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="icon" href="ikona-192.png">
+<style>
+:root { --pozadi:#f3f1ed; --plocha:#fff; --text:#1b2738; --tlumeny:#5b6675; --linka:#e2ddd4; --odkaz:#9a5a34; --ok:#1d7a4c; --chyba:#b3261e; --pozor:#8a5a00; color-scheme:light dark }
+@media (prefers-color-scheme:dark) { :root { --pozadi:#0e1726; --plocha:#17243a; --text:#eef1f5; --tlumeny:#a5b0c0; --linka:#2a3a54; --odkaz:#e0a17c; --ok:#5fcf97; --chyba:#ff8f86; --pozor:#f0bf5c } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--pozadi); color:var(--text); font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif }
+header { background:#14233b; color:#fff; padding:calc(env(safe-area-inset-top) + 20px) 20px 28px }
+.obal, main { max-width:640px; margin:0 auto }
+header p { margin:0; color:#c9d1dd; font-size:15px }
+h1 { margin:18px 0 6px; font-size:32px; line-height:1.15; letter-spacing:-.01em; display:flex; gap:12px; align-items:center; text-wrap:balance }
+h1::before { content:""; flex:none; width:18px; height:18px; border-radius:50%; background:#8592a5 }
+[data-stav=ok] h1::before { background:#4cc98a } [data-stav=chyba] h1::before { background:#ff6f64 } [data-stav=pozor] h1::before { background:#f0b43c }
+main { padding:20px 16px calc(env(safe-area-inset-bottom) + 32px) }
+section { background:var(--plocha); border-radius:12px; padding:4px 16px; margin-bottom:24px }
+h2 { font-size:17px; margin:0 4px 8px }
+.radek { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid var(--linka) }
+.radek:first-child { border-top:0 }
+.radek > :last-child { text-align:right; font-variant-numeric:tabular-nums }
+small { display:block; color:var(--tlumeny); font-size:14px; overflow-wrap:anywhere }
+a { color:var(--odkaz) } .radek a:first-child { color:inherit; text-decoration:none }
+.ok { color:var(--ok) } .chyba { color:var(--chyba) } .pozor { color:var(--pozor) }
+nav { display:grid; gap:12px; margin:0 4px }
+nav a, button { min-height:44px; display:flex; align-items:center; font:inherit }
+button { width:100%; justify-content:center; border:0; border-radius:10px; background:#14233b; color:#fff; font-weight:600; cursor:pointer; margin-bottom:24px }
+@media (prefers-color-scheme:dark) { button { background:#e0a17c; color:#14233b } }
+button:disabled { opacity:.6 } :focus-visible { outline:3px solid var(--odkaz); outline-offset:2px }
+</style>
+</head>
+<body>
+<header><div class="obal" id="hlava" aria-live="polite"><p>viapersona.cz</p><h1 id="titulek">Načítám…</h1><p id="kdy"></p></div></header>
+<main>
+  <button id="obnovit">Obnovit</button>
+  <div id="obsah"></div>
+  <nav>
+    <a href="https://github.com/stepandre1987-ctrl/hlidac-webu/actions/workflows/vzhled.yml">Potvrdit nový vzhled po úpravě webu</a>
+    <a href="https://github.com/stepandre1987-ctrl/hlidac-webu/issues?q=is%3Aissue">Všechna hlášení na GitHubu</a>
+  </nav>
+</main>
+<script>
+const ZDROJ = 'https://raw.githubusercontent.com/stepandre1987-ctrl/hlidac-webu/';
+const LIMIT_TICHA = 90; // minut bez kontroly, než se stav přestane považovat za platný
+const $ = id => document.getElementById(id);
+const den = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
+const cas = d => new Date(d).toLocaleString('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+function trvani(ms) {
+  const m = Math.max(1, Math.round(ms / 60000));
+  return m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h`;
+}
+const cislo = (x, mist) => x.toLocaleString('cs-CZ', { minimumFractionDigits: mist, maximumFractionDigits: mist });
+
+function prvek(znacka, text, trida) {
+  const e = document.createElement(znacka);
+  if (text) e.textContent = text;
+  if (trida) e.className = trida;
+  return e;
+}
+function sekce(nadpis, radky) {
+  const s = prvek('section');
+  for (const { vlevo, pod, vpravo, trida, url } of radky) {
+    const r = prvek('div', '', 'radek'), l = prvek(url ? 'a' : 'div', vlevo);
+    if (url) l.href = url;
+    if (pod) l.append(prvek('small', pod));
+    r.append(l, prvek('div', vpravo, trida));
+    s.append(r);
+  }
+  $('obsah').append(prvek('h2', nadpis), s);
+}
+async function json(cesta, volitelne) {
+  const r = await fetch(ZDROJ + cesta, { cache: 'no-cache' });
+  if (r.status === 404 && volitelne) return null;
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function hlava(stav, titulek, kdy) { $('hlava').dataset.stav = stav; $('titulek').textContent = titulek; $('kdy').textContent = kdy; }
+
+function vykresli(stav, historie, inc, vzhled, incVzhled) {
+  $('obsah').replaceChildren();
+  const otevrene = [...Object.values(inc.otevrene), ...Object.values(incVzhled?.otevrene ?? {})];
+  const stari = Date.now() - new Date(stav.kdy);
+  const kdy = `Poslední kontrola ${cas(stav.kdy)}, před ${trvani(stari)}`;
+  const velke = t => t[0].toUpperCase() + t.slice(1);
+  if (stari > LIMIT_TICHA * 60000) hlava('pozor', 'Hlídač se odmlčel', `${kdy}. Aktuální stav webu není známý.`);
+  else if (otevrene.length) hlava(otevrene.some(i => i.typ === 'vypadek') ? 'chyba' : 'pozor', velke(otevrene[0].titulek), kdy);
+  else hlava('ok', 'Web je v pořádku', kdy);
+
+  if (otevrene.length) sekce('Trvající problémy', otevrene.map(i => ({ vlevo: velke(i.titulek), pod: `od ${cas(i.od)}`, vpravo: trvani(Date.now() - i.od), trida: 'chyba' })));
+
+  sekce('Dostupnost', [['Dnes', 1], ['7 dní', 7], ['30 dní', 30]].map(([vlevo, n]) => {
+    const od = den(Date.now() - (n - 1) * 86400000);
+    const v = Object.entries(historie).filter(([k]) => k >= od).map(x => x[1]);
+    const kontrol = v.reduce((a, x) => a + x.kontrol, 0), ok = v.reduce((a, x) => a + x.ok, 0);
+    return { vlevo, pod: `úspěšných kontrol ${ok} z ${kontrol}`, vpravo: kontrol ? `${cislo(100 * ok / kontrol, 2)} %` : 'zatím bez dat' };
+  }));
+
+  sekce('Stránky', stav.stranky.map(s => ({
+    vlevo: s.nazev, url: s.url, pod: s.chyba,
+    vpravo: s.chyba ? 'Chyba' : s.pomala ? `Pomalá, ${cislo(s.ms / 1000, 1)} s` : `V pořádku, ${cislo(s.ms / 1000, 1)} s`,
+    trida: s.chyba ? 'chyba' : s.pomala ? 'pozor' : 'ok',
+  })));
+
+  if (vzhled) sekce(`Vzhled, kontrola ${cas(vzhled.kdy)}`, vzhled.vysledky.map(v => ({
+    vlevo: v.nazev, vpravo: v.chyba ? 'Nevyhodnoceno' : v.vadna ? `Změna ${cislo(v.procent, 1)} %` : 'Beze změny',
+    trida: v.chyba ? 'pozor' : v.vadna ? 'chyba' : 'ok',
+  })));
+
+  sekce('Certifikát https', [{ vlevo: 'Platnost', vpravo: stav.certifikatDni == null ? 'nezjištěno' : `ještě ${stav.certifikatDni} dní`, trida: stav.certifikatDni != null && stav.certifikatDni < 14 ? 'chyba' : '' }]);
+
+  const minule = [...inc.uzavrene, ...(incVzhled?.uzavrene ?? [])].sort((a, b) => b.od - a.od).slice(0, 10);
+  sekce('Vyřešené problémy', minule.length ? minule.map(i => ({ vlevo: velke(i.titulek), pod: cas(i.od), vpravo: trvani(i.do - i.od) })) : [{ vlevo: 'Zatím žádné', vpravo: '' }]);
+}
+
+async function nacti() {
+  $('obnovit').disabled = true;
+  try {
+    vykresli(...await Promise.all([
+      json('data-dostupnost/stav.json'), json('data-dostupnost/historie.json'), json('data-dostupnost/incidenty.json'),
+      json('data-vzhled/vzhled.json', true), json('data-vzhled/incidenty.json', true),
+    ]));
+  } catch {
+    $('obsah').replaceChildren();
+    hlava('pozor', 'Data se nepodařilo načíst', 'Zkontrolujte připojení a zkuste to znovu.');
+  } finally { $('obnovit').disabled = false; }
+}
+$('obnovit').onclick = nacti;
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nacti(); });
+setInterval(() => { if (!document.hidden) nacti(); }, 300000);
+nacti();
+</script>
+</body>
+</html>

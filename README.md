@@ -13,6 +13,7 @@ Problém se hlásí, až když ho potvrdí opakované pokusy. Upozornění přij
 
 ## Kde co najdete
 
+- [Aplikace Hlídač](https://stepandre1987-ctrl.github.io/hlidac-webu/) (iPhone: Safari → Sdílet → Přidat na plochu)
 - [Stav a dostupnost](https://github.com/stepandre1987-ctrl/hlidac-webu/tree/data-dostupnost)
 - [Referenční snímky vzhledu](https://github.com/stepandre1987-ctrl/hlidac-webu/tree/data-vzhled/reference)
 - [Hlášené problémy](https://github.com/stepandre1987-ctrl/hlidac-webu/issues?q=is%3Aissue)

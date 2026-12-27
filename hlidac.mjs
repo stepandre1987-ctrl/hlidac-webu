@@ -203,5 +203,8 @@ Kontroly zablokované ochranou hostingu (nepočítají se): ${blokace.celkem}
 ${inc.uzavrene.length ? inc.uzavrene.slice(0, 20).map(i => `- ${cas(i.od)}: ${i.titulek}, trvání ${trvani(i.do - i.od)}`).join('\n') : 'Zatím žádné.'}
 `;
 uloz('README.md', prehled);
+// Data pro aplikaci (docs/index.html)
+uloz('stav.json', { kdy: new Date().toISOString(), certifikatDni: dni ?? null, blokovano: blokace.celkem,
+  stranky: posledni.stranky.map(s => ({ nazev: s.nazev, url: s.url, ms: s.ms ? Math.round(s.ms) : null, chyba: s.chyba ?? null, pomala: Boolean(s.pomala) })) });
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, prehled);
 console.log(prehled);
