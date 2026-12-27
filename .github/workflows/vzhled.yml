@@ -1,5 +1,7 @@
 name: Kontrola vzhledu
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
