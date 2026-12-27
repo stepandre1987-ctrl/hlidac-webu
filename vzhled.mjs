@@ -8,7 +8,10 @@ import { PNG } from 'pngjs';
 import { nastaveni, DATA, cekej, nacti, uloz, vyhodnot } from './spolecne.mjs';
 
 const v = nastaveni.vzhled;
-const novaReference = process.argv.includes('--nova-reference') || process.env.NOVA_REFERENCE === 'true';
+// Zvyšte při změně způsobu focení, staré snímky by nešly porovnat.
+const VERZE_FOCENI = 2;
+const novaReference = process.argv.includes('--nova-reference') || process.env.NOVA_REFERENCE === 'true'
+  || nacti('verze.json', 1) !== VERZE_FOCENI;
 for (const s of ['reference', 'rozdily']) fs.mkdirSync(path.join(DATA, s), { recursive: true });
 
 // Zastaví animace a zakryje části, které se mění samy (místo na stránce zůstane).
@@ -33,8 +36,26 @@ async function vyfot(stranka, zarizeni) {
       scrollTo(0, 0);
       await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))]);
     });
-    await p.waitForTimeout(1000);
-    return await p.screenshot({ fullPage: true, timeout: 45000 });
+    // Počká na stažení a dekódování obrázků, včetně těch na pozadí.
+    await p.evaluate(async () => {
+      const pozadi = [...document.querySelectorAll('body *')].flatMap(e =>
+        [...getComputedStyle(e).backgroundImage.matchAll(/url\("([^"]+)"\)/g)].map(m => Object.assign(new Image(), { src: m[1] })));
+      const obrazky = [...document.images];
+      obrazky.forEach(i => { i.loading = 'eager'; });
+      await Promise.race([
+        Promise.allSettled([...obrazky, ...pozadi].map(i => i.decode())),
+        new Promise(r => setTimeout(r, 15000)),
+      ]);
+    });
+    // Fotí, dokud nejsou dva snímky po sobě stejné, jinak by zachytil nedokreslenou stránku.
+    let minuly;
+    for (let i = 0; i < 6; i++) {
+      await p.waitForTimeout(700);
+      const snimek = await p.screenshot({ fullPage: true, timeout: 45000 });
+      if (minuly && porovnej(minuly, snimek).procent < 0.02) return snimek;
+      minuly = snimek;
+    }
+    return minuly;
   } finally { await kontext.close(); }
 }
 
@@ -96,4 +117,5 @@ if (vadne.length || vysledky.every(r => !r.chyba)) {
       + `\n\nPokud jste web upravovali záměrně, potvrďte nový vzhled${repo ? ` [zde](${repo}/actions/workflows/vzhled.yml)` : ''}: Run workflow, zaškrtnout „Uložit současný vzhled jako správný“.`,
   } } : {}, ['vzhled']);
 }
+uloz('verze.json', VERZE_FOCENI);
 uloz('vzhled.json', { kdy: new Date().toISOString(), vysledky });
