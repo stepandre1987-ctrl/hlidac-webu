@@ -28,7 +28,10 @@ async function vyfot(stranka, zarizeni) {
   try {
     const p = await kontext.newPage();
     await p.route(u => v.blokovat.some(b => u.href.includes(b)), r => r.abort());
-    await p.goto(stranka.url, { waitUntil: 'load', timeout: 45000 });
+    const odpoved = await p.goto(stranka.url, { waitUntil: 'load', timeout: 45000 });
+    // Ověřovací nebo chybová stránka se nesmí porovnávat ani uložit jako reference.
+    const obsah = (await p.evaluate(() => document.body.textContent)).replace(/\s+/g, ' ').toLowerCase();
+    if (odpoved?.status() !== 200 || !obsah.includes(stranka.text.toLowerCase())) throw new Error(`stránka nemá očekávaný obsah (kód ${odpoved?.status()}, titulek „${await p.title()}“)`);
     await p.addStyleTag({ content: STYL });
     // Projede stránku, aby se dočetly obrázky načítané až při posunu.
     await p.evaluate(async () => {
@@ -72,13 +75,13 @@ async function zkontroluj(stranka, zarizeni) {
   const id = `${stranka.id}-${zarizeni.id}`;
   const ref = path.join(DATA, 'reference', `${id}.png`);
   const nazev = `${stranka.nazev} (${zarizeni.id === 'mobil' ? 'mobil' : 'počítač'})`;
-  if (novaReference || !fs.existsSync(ref)) {
-    fs.writeFileSync(ref, await vyfot(stranka, zarizeni));
-    return { id, nazev, procent: 0, reference: true };
-  }
   for (let pokus = 1; ; pokus++) {
     try {
       const snimek = await vyfot(stranka, zarizeni);
+      if (novaReference || !fs.existsSync(ref)) {
+        fs.writeFileSync(ref, snimek);
+        return { id, nazev, procent: 0, reference: true };
+      }
       const { procent, obrazek } = porovnej(fs.readFileSync(ref), snimek);
       const vadna = procent > v.maxRozdilProcent;
       if (!vadna || pokus === 2) {
@@ -117,5 +120,5 @@ if (vadne.length || vysledky.every(r => !r.chyba)) {
       + `\n\nPokud jste web upravovali záměrně, potvrďte nový vzhled${repo ? ` [zde](${repo}/actions/workflows/vzhled.yml)` : ''}: Run workflow, zaškrtnout „Uložit současný vzhled jako správný“.`,
   } } : {}, ['vzhled']);
 }
-uloz('verze.json', VERZE_FOCENI);
+if (vysledky.every(r => !r.chyba)) uloz('verze.json', VERZE_FOCENI);
 uloz('vzhled.json', { kdy: new Date().toISOString(), vysledky });

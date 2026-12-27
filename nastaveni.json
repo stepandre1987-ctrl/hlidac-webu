@@ -11,6 +11,8 @@
   ],
   "stylyZeStranky": "https://viapersona.cz/",
   "zakazaneTexty": ["Fatal error", "Error establishing a database connection", "Chyba při navazování spojení s databází", "Na webu došlo k závažné chybě", "There has been a critical error"],
+  "znakyOchrany": ["imunify360", "One moment, please", "Just a moment", "wsidchk", "cf-challenge", "captcha-delivery"],
+  "blokaciDoUpozorneni": 6,
   "maxSekund": 5,
   "casovyLimitSekund": 20,
   "pokusu": 3,
@@ -19,9 +21,9 @@
   "kontrolniAdresy": ["https://www.cloudflare.com/cdn-cgi/trace", "https://www.google.com/generate_204"],
   "vzhled": {
     "stranky": [
-      { "id": "uvod",    "nazev": "Úvod",    "url": "https://viapersona.cz/" },
-      { "id": "sluzby",  "nazev": "Služby",  "url": "https://viapersona.cz/what-we-offer/" },
-      { "id": "kontakt", "nazev": "Kontakt", "url": "https://viapersona.cz/contact/" }
+      { "id": "uvod", "text": "Firemní přeprava s řidičem",    "nazev": "Úvod",    "url": "https://viapersona.cz/" },
+      { "id": "sluzby", "text": "Letištní transfer Praha",  "nazev": "Služby",  "url": "https://viapersona.cz/what-we-offer/" },
+      { "id": "kontakt", "text": "775 327 166", "nazev": "Kontakt", "url": "https://viapersona.cz/contact/" }
     ],
     "zarizeni": [
       { "id": "pocitac", "sirka": 1366, "vyska": 900 },

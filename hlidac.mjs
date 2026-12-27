@@ -17,6 +17,14 @@ function textStranky(html) {
     .replace(/&([a-z]+);/gi, (c, j) => ZNAKY[j.toLowerCase()] ?? c));
 }
 
+// Ověřovací stránka hostingu proti robotům: web běží, jen hlídače nepustil.
+const jeOchrana = html => (n.znakyOchrany ?? []).some(z => html.toLowerCase().includes(z.toLowerCase()));
+
+function ukazka(html) {
+  const titulek = html.match(/<title[^>]*>([^<]*)/i)?.[1]?.trim() || 'bez titulku';
+  return `odpověď má titulek „${titulek}“, ${html.length} znaků, začátek textu: „${textStranky(html).trim().slice(0, 120)}“`;
+}
+
 async function stahni(url) {
   const zacatek = performance.now();
   const r = await fetch(url, { headers: HLAVICKY, signal: AbortSignal.timeout(n.casovyLimitSekund * 1000) });
@@ -36,10 +44,11 @@ async function zkontrolujStranku(s) {
     const o = await stahni(url);
     const text = textStranky(o.telo);
     const zakazany = n.zakazaneTexty.find(z => text.includes(srovnej(z)));
+    if (!text.includes(srovnej(s.text)) && jeOchrana(o.telo)) return { ...s, blokovano: true, chyba: `hosting hlídače nepustil, ${ukazka(o.telo)}` };
     let chyba;
     if (o.stav !== 200) chyba = `server vrátil chybu ${o.stav}`;
     else if (zakazany) chyba = `na stránce je chybová hláška „${zakazany}“`;
-    else if (!text.includes(srovnej(s.text))) chyba = `na stránce chybí text „${s.text}“`;
+    else if (!text.includes(srovnej(s.text))) chyba = `na stránce chybí text „${s.text}“ (${ukazka(o.telo)})`;
     return { ...s, ms: o.ms, chyba, pomala: !chyba && o.ms > n.maxSekund * 1000, telo: o.telo };
   } catch (e) {
     return { ...s, chyba: chybaSpojeni(e) };
@@ -104,6 +113,21 @@ if (!vPoradku(pokusy.at(-1)) && !(await mamInternet())) {
 }
 
 const posledni = pokusy.at(-1);
+if (posledni.stranky.some(s => s.blokovano)) {
+  // Nevíme, v jakém stavu web je, takže se kontrola nepočítá. Hlásí se až trvalá blokace.
+  const b = nacti('blokace.json', { vRade: 0, celkem: 0 });
+  b.vRade++; b.celkem++; b.naposledy = new Date().toISOString();
+  uloz('blokace.json', b);
+  const popis = posledni.stranky.filter(s => s.blokovano).map(s => `- ${s.nazev}: ${s.chyba}`).join('\n');
+  console.log(`Kontrola zablokována (${b.vRade}. v řadě)\n${popis}`);
+  if (b.vRade >= n.blokaciDoUpozorneni) await vyhodnot({ blokace: {
+    titulek: 'hosting blokuje hlídače, web se teď nehlídá', popis: `${popis}\n\nPožádejte hosting o povolení návštěvníka „HlidacWebu/1.0“.`,
+  } }, ['blokace']);
+  process.exit();
+}
+const blokace = nacti('blokace.json', { vRade: 0, celkem: 0 });
+blokace.vRade = 0;
+uloz('blokace.json', blokace);
 const vzdy = test => posledni.stranky.filter((_, i) => pokusy.every(k => test(k.stranky[i])));
 const nefunkcni = vzdy(s => s.chyba);
 const pomale = vzdy(s => s.pomala);
@@ -122,7 +146,7 @@ if (styly.length) problemy.styly = {
   titulek: 'nenačítají se styly, vzhled je nejspíš rozbitý',
   popis: styly.slice(0, 15).map(s => `- ${s}`).join('\n'),
 };
-const hlidaneTypy = ['vypadek', 'pomaly', 'styly'];
+const hlidaneTypy = ['vypadek', 'pomaly', 'styly', 'blokace'];
 let dni;
 const adresa = new URL(n.stranky[0].url);
 if (adresa.protocol === 'https:') {
@@ -171,6 +195,8 @@ Poslední kontrola: ${cas(Date.now())}${dni === undefined ? '' : ` · certifiká
 | Stránka | Stav | Odezva |
 |---|---|---|
 ${posledni.stranky.map(s => `| [${s.nazev}](${s.url}) | ${s.chyba ? '🔴 ' + s.chyba : s.pomala ? '🟠 pomalá' : '🟢 v pořádku'} | ${s.ms ? (s.ms / 1000).toFixed(2) + ' s' : '–'} |`).join('\n')}
+
+Kontroly zablokované ochranou hostingu (nepočítají se): ${blokace.celkem}
 
 ## Poslední problémy
 

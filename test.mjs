@@ -32,7 +32,7 @@ async function prostredi(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hlidac-'));
   t.after(() => { srv.closeAllConnections(); srv.close(); });
   const cfg = { nazev: 'Test', stranky: [{ nazev: 'Úvod', url: `${u}/`, text: 'Firemní přeprava s řidičem' }], stylyZeStranky: `${u}/`,
-    zakazaneTexty: ['Fatal error'], maxSekund: 0.5, casovyLimitSekund: 1, pokusu: 3, pauzaMeziPokusySekund: 0.05, certifikatDniPredem: 14, kontrolniAdresy: [`${u}/ok`] };
+    zakazaneTexty: ['Fatal error'], maxSekund: 0.5, casovyLimitSekund: 1, pokusu: 3, pauzaMeziPokusySekund: 0.05, certifikatDniPredem: 14, znakyOchrany: ['One moment, please'], blokaciDoUpozorneni: 2, kontrolniAdresy: [`${u}/ok`] };
   const spust = (uprava = {}) => new Promise(ok => {
     fs.writeFileSync(path.join(dir, 'n.json'), JSON.stringify({ ...cfg, ...uprava }));
     const p = spawn(process.execPath, [HLIDAC], { env: { PATH: process.env.PATH,
@@ -65,6 +65,12 @@ describe('hlídač', { concurrency: 4 }, () => {
   });
   test('chybová hláška na stránce', async t => {
     const e = await prostredi(t); e.web.telo += ' Fatal error: x'; await e.spust(); assert.match(e.zpravy[0].body, /chybová hláška/);
+  });
+  test('ochrana hostingu není výpadek, trvalá blokace se ohlásí', async t => {
+    const e = await prostredi(t); const dobry = e.web.telo; e.web.telo = 'One moment, please...';
+    const r = await e.spust(); assert.equal(e.zpravy.length, 0); assert.match(r.v, /zablokována/);
+    await e.spust(); await e.spust(); assert.equal(e.zpravy.length, 1); assert.match(e.zpravy[0].title, /blokuje/);
+    e.web.telo = dobry; const k = await e.spust(); assert.match(k.v, /Dnes \| 100\.00 %/); assert.equal(e.zpravy.at(-1).state, 'closed');
   });
   test('chybějící styly', async t => {
     const e = await prostredi(t); e.web.css = 404; await e.spust(); assert.match(e.zpravy[0].title, /styly/);
