@@ -11,17 +11,14 @@ Běží zdarma na GitHubu, nezávisle na vašem počítači i hostingu.
 
 Problém se hlásí, až když ho potvrdí opakované pokusy. Upozornění přijde e-mailem od GitHubu (založí se „Issue“), po obnovení přijde druhé s délkou výpadku.
 
-## Zprovoznění
+## Kde co najdete
 
-1. Na [github.com](https://github.com) si založte bezplatný účet a nový repozitář `hlidac-webu`. Zvolte **Public**: veřejné repozitáře mají běh zdarma bez limitu, u soukromých by při tomto tempu bezplatné minuty nestačily. Veřejně bude vidět jen tento kód a historie dostupnosti webu.
-2. Nahrajte do něj tuto složku včetně skryté složky `.github`, bez `node_modules` a `data`.
-3. V záložce **Actions** úlohy povolte, pokud o to GitHub požádá. Otevřete **Hlídač webu** a pak **Kontrola vzhledu** a u obou jednou klikněte na **Run workflow**.
-4. V repozitáři nahoře zkontrolujte **Watch → All Activity** a v nastavení účtu **Notifications**, že je zapnutý e-mail.
-5. Ve větvi `data-vzhled`, složce `reference`, si prohlédněte snímky. S nimi se bude web porovnávat.
+- [Stav a dostupnost](https://github.com/stepandre1987-ctrl/hlidac-webu/tree/data-dostupnost)
+- [Referenční snímky vzhledu](https://github.com/stepandre1987-ctrl/hlidac-webu/tree/data-vzhled/reference)
+- [Hlášené problémy](https://github.com/stepandre1987-ctrl/hlidac-webu/issues?q=is%3Aissue)
+- [Průběh kontrol](https://github.com/stepandre1987-ctrl/hlidac-webu/actions)
 
-## Přehled dostupnosti
-
-Větev `data-dostupnost`: stav, dostupnost za den, 7 a 30 dní a seznam výpadků.
+Aby chodily e-maily, musí být v [nastavení upozornění](https://github.com/settings/notifications) zapnutý e-mail pro „Participating, @mentions and custom“.
 
 ## Upravili jste web záměrně?
 
