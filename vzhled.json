@@ -1,0 +1,41 @@
+{
+ "kdy": "2027-01-02T07:52:57.324Z",
+ "vysledky": [
+  {
+   "id": "kontakt-mobil",
+   "nazev": "Kontakt (mobil)",
+   "procent": 24.837671957671958,
+   "vadna": true
+  },
+  {
+   "id": "kontakt-pocitac",
+   "nazev": "Kontakt (počítač)",
+   "procent": 24.72800902713418,
+   "vadna": true
+  },
+  {
+   "id": "sluzby-mobil",
+   "nazev": "Služby (mobil)",
+   "procent": 56.06390286764118,
+   "vadna": true
+  },
+  {
+   "id": "sluzby-pocitac",
+   "nazev": "Služby (počítač)",
+   "procent": 56.02630170363078,
+   "vadna": true
+  },
+  {
+   "id": "uvod-mobil",
+   "nazev": "Úvod (mobil)",
+   "procent": 54.8701745858144,
+   "vadna": true
+  },
+  {
+   "id": "uvod-pocitac",
+   "nazev": "Úvod (počítač)",
+   "procent": 59.4320085858399,
+   "vadna": true
+  }
+ ]
+}

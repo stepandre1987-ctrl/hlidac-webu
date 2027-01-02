@@ -1,0 +1,17 @@
+{
+ "otevrene": {
+  "vzhled": {
+   "typ": "vzhled",
+   "od": 1798458669636,
+   "titulek": "změnil se vzhled webu",
+   "popis": "- Úvod (mobil): jinak je 54.9 % obrazu – [jak vypadá teď](https://github.com/stepandre1987-ctrl/hlidac-webu/blob/data-vzhled/rozdily/uvod-mobil-ted.png), [co se změnilo](https://github.com/stepandre1987-ctrl/hlidac-webu/blob/data-vzhled/rozdily/uvod-mobil-rozdil.png)\n- Úvod (počítač): jinak je 59.3 % obrazu – [jak vypadá teď](https://github.com/stepandre1987-ctrl/hlidac-webu/blob/data-vzhled/rozdily/uvod-pocitac-ted.png), [co se změnilo](https://github.com/stepandre1987-ctrl/hlidac-webu/blob/data-vzhled/rozdily/uvod-pocitac-rozdil.png)\n\nPokud jste web upravovali záměrně, potvrďte nový vzhled [zde](https://github.com/stepandre1987-ctrl/hlidac-webu/actions/workflows/vzhled.yml): Run workflow, zaškrtnout „Uložit současný vzhled jako správný“.",
+   "odeslano": {
+    "vypis": true,
+    "issue": true,
+    "mobil": true
+   },
+   "issue": 2
+  }
+ },
+ "uzavrene": []
+}
