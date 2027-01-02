@@ -1,0 +1,56 @@
+{
+ "kdy": "2027-01-02T14:12:10.730Z",
+ "certifikatDni": null,
+ "blokovano": 0,
+ "stranky": [
+  {
+   "nazev": "Úvod",
+   "url": "https://viapersona.cz/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "Úvod bez cache",
+   "url": "https://viapersona.cz/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "Služby",
+   "url": "https://viapersona.cz/what-we-offer/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "Flotila",
+   "url": "https://viapersona.cz/flotila/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "Kontakt",
+   "url": "https://viapersona.cz/contact/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "O nás",
+   "url": "https://viapersona.cz/about-us/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  },
+  {
+   "nazev": "Angličtina",
+   "url": "https://viapersona.cz/en/",
+   "ms": null,
+   "chyba": "spojení selhalo (UND_ERR_CONNECT_TIMEOUT)",
+   "pomala": false
+  }
+ ]
+}

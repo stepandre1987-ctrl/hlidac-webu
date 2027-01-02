@@ -1,0 +1,69 @@
+{
+ "otevrene": {
+  "vypadek": {
+   "typ": "vypadek",
+   "od": 1798899130244,
+   "titulek": "web nefunguje",
+   "popis": "- Úvod: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Úvod bez cache: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Služby: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/what-we-offer/\n- Flotila: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/flotila/\n- Kontakt: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/contact/\n- O nás: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/about-us/\n- Angličtina: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/en/",
+   "odeslano": {
+    "vypis": true,
+    "issue": true,
+    "mobil": true
+   },
+   "issue": 5
+  }
+ },
+ "uzavrene": [
+  {
+   "typ": "vypadek",
+   "od": 1798772584117,
+   "titulek": "web nefunguje",
+   "popis": "- Úvod: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Úvod bez cache: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Služby: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/what-we-offer/\n- Flotila: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/flotila/\n- Kontakt: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/contact/\n- O nás: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/about-us/\n- Angličtina: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/en/",
+   "odeslano": {
+    "vypis": true,
+    "issue": true,
+    "mobil": true,
+    "konec": true,
+    "issueKomentar": true,
+    "issueZavreno": true,
+    "mobilKonec": true
+   },
+   "issue": 4,
+   "do": 1798800884217
+  },
+  {
+   "typ": "vypadek",
+   "od": 1798491375006,
+   "titulek": "web nefunguje",
+   "popis": "- Úvod: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Úvod bez cache: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/\n- Služby: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/what-we-offer/\n- Flotila: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/flotila/\n- Kontakt: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/contact/\n- O nás: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/about-us/\n- Angličtina: spojení selhalo (UND_ERR_CONNECT_TIMEOUT) – https://viapersona.cz/en/",
+   "odeslano": {
+    "vypis": true,
+    "issue": true,
+    "mobil": true,
+    "konec": true,
+    "issueKomentar": true,
+    "issueZavreno": true,
+    "mobilKonec": true
+   },
+   "issue": 3,
+   "do": 1798543467566
+  },
+  {
+   "typ": "vypadek",
+   "od": 1798411694537,
+   "titulek": "web nefunguje",
+   "popis": "- Úvod: na stránce chybí text „Firemní přeprava s řidičem“ – https://viapersona.cz/\n- Úvod bez cache: na stránce chybí text „Firemní přeprava s řidičem“ – https://viapersona.cz/\n- Služby: na stránce chybí text „Letištní transfer Praha“ – https://viapersona.cz/what-we-offer/\n- Flotila: na stránce chybí text „Mercedes-Benz V-Class“ – https://viapersona.cz/flotila/\n- Kontakt: na stránce chybí text „775 327 166“ – https://viapersona.cz/contact/\n- O nás: na stránce chybí text „Vize a cíle“ – https://viapersona.cz/about-us/\n- Angličtina: na stránce chybí text „Corporate chauffeur service“ – https://viapersona.cz/en/",
+   "odeslano": {
+    "vypis": true,
+    "issue": true,
+    "mobil": true,
+    "konec": true,
+    "issueKomentar": true,
+    "issueZavreno": true,
+    "mobilKonec": true
+   },
+   "issue": 1,
+   "do": 1798411891073
+  }
+ ]
+}
